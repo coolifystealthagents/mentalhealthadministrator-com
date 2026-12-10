@@ -1,0 +1,58 @@
+export const practiceHandoffs: Record<string, { heading: string; example: string; record: string; question: string; answer: string }> = {
+  'mental-health-intake-and-referral-coordination': {
+    heading: 'Leave a referral ready for clinician review',
+    example: 'A referral arrives without the contact authorization listed in the practice checklist. The assistant records the referral in the approved system, requests the missing paperwork using the clinic’s template, and routes the referral to the clinician with its current status. If a message uses language covered by the practice’s urgent protocol, the assistant follows that routing immediately.',
+    record: 'The intake coordinator receives the referral source, authorized contact method, completed fields, paperwork still due, and the owner of the next action. A clinician handles triage decisions, clinical suitability, and any assessment.',
+    question: 'Who decides whether a referral is clinically appropriate?',
+    answer: 'The designated clinician makes that decision. The administrative role records and routes referrals using the practice’s instructions.',
+  },
+  'mental-health-appointment-scheduling': {
+    heading: 'Reschedule without changing the session type',
+    example: 'A client cancels a longer appointment and asks for the next available time. The scheduler checks the approved session length and provider availability, offers matching options, records the reminder preference, and updates the schedule when the client confirms.',
+    record: 'Show canceled, rebooked, and pending appointments with the next contact date, provider, and status. Route requests for a different session type or visit frequency to the practice’s designated clinician.',
+    question: 'How do you handle a missed appointment?',
+    answer: 'Follow the practice’s approved outreach schedule and message templates. Document the attempt and route exceptions to the clinic owner named in the procedure.',
+  },
+  'mental-health-client-communication': {
+    heading: 'Keep an unanswered voicemail tied to the next owner',
+    example: 'A client leaves a voicemail about an invoice while the practitioner is seeing patients. The assistant uses the practice’s identity and callback procedure, logs the request in the approved system, and sends the relevant record to billing. The return message follows the clinic’s instructions and shares only approved details.',
+    record: 'The practice receives a dated communication log with the source, issue type, next contact, and owner. Billing reviews charges and the clinical team handles clinical messages or urgent referrals under clinic protocol.',
+    question: 'What information belongs in a return message?',
+    answer: 'Use your approved channel and template, verify identity at the required step, and include only information the practice has authorized for that channel.',
+  },
+  'behavioral-health-insurance-administration': {
+    heading: 'Document a payer response that leaves authorization open',
+    example: 'A payer representative confirms a benefit category but says the authorization request is still pending. The assistant records the source and date, tracks the outstanding authorization step, and routes any required clinical attachment to the clinician. The record continues to show pending status.',
+    record: 'Hand over the benefits checklist, payer reference, referral or authorization status, next follow-up, and unresolved questions. The practice reviews eligibility and communicating payment expectations under its policy.',
+    question: 'Does verification confirm payment or authorization?',
+    answer: 'Verification documents the response available at the time. Track authorization separately and use the practice’s approved wording about coverage and payment.',
+  },
+  'mental-health-billing-and-claims-follow-up': {
+    heading: 'Follow an unpaid claim without losing the original submission',
+    example: 'The clearinghouse shows an accepted claim, but no payer response appears on the worklist. The assistant checks the submission and payer status, records reference numbers and follow-up timing, and sends a suspected coding or coverage issue to the billing lead for review.',
+    record: 'Your billing lead receives the claim status and submission references, any remittance awaiting posting, and open items with next actions. The practice’s qualified owner handles coding, corrections, write-offs, and approvals.',
+    question: 'Can the assistant handle a denial independently?',
+    answer: 'The assistant can collect the reason and supporting records and follow the authorized checklist. Coding changes, appeal decisions, and adjustments go to the designated reviewer.',
+  },
+  'mental-health-ehr-and-records-administration': {
+    heading: 'Route a record correction with its source intact',
+    example: 'An administrative field differs across two authorized practice systems. The assistant compares the dated sources, records the conflict, and assigns it to the records owner. After approval, the assistant applies the documented change and updates the workflow checklist if the owner requests it.',
+    record: 'Maintain an update log with approved system references, unresolved corrections, license renewal dates provided by the practice, and the current SOP version. Records release and clinical note changes stay with authorized staff.',
+    question: 'Can the assistant change a clinical note?',
+    answer: 'Clinical note changes belong to authorized clinical staff. Scope the administrative role to approved fields, file organization, and routing within the practice’s system.',
+  },
+  'mental-health-provider-credentialing-support': {
+    heading: 'Prepare a recredentialing packet before the deadline',
+    example: 'A payer asks for a current license and the file contains an earlier version. The assistant adds the renewal deadline to the tracker, requests the approved document from the provider, and prepares the packet for the credentialing owner to review and submit under the practice’s authorization rules.',
+    record: 'Maintain a payer-by-provider register with document status, expiration, submission reference, next follow-up, and approver. The provider or credentialing owner handles attestations and decides whether records may be submitted.',
+    question: 'How do you track several payer deadlines for one provider?',
+    answer: 'Keep separate records for each payer and application with its due date, source, owner, and last response. Surface the earliest unresolved deadlines in the next review.',
+  },
+  'mental-health-practice-reporting-and-workflows': {
+    heading: 'Explain what is holding a balance open',
+    example: 'At month end the practice sees a rise in older receivables. The assistant separates claims waiting for payer response from those waiting for internal documentation, checks the cutoff date, and links the open queues so the revenue-cycle lead can decide where to follow up first.',
+    record: 'Prepare the period-end aging view, the practice-defined days-in-receivables calculation, and a worklist showing status, last action, payer or internal owner, and follow-up date. Review trends against the same definitions before drawing conclusions.',
+    question: 'How do you make month-to-month reports comparable?',
+    answer: 'Keep the same cutoff, aging rules, and data sources where possible. Document changes to the calculation and any late entries that affect the comparison.',
+  },
+};
