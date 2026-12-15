@@ -1,3 +1,4 @@
+import serviceReviews from "../service-reviews.json";
 import { practiceHandoffs } from '../practice-handoffs';
 import '../practice-services.css';
 import type {Metadata} from 'next';
@@ -21,7 +22,8 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
  const {slug}=await params;
  const service=services.find((item)=>item.slug===slug);
  if(!service)notFound();
- const handoff=practiceHandoffs[slug];
+ const review = serviceReviews[slug as keyof typeof serviceReviews];
+  const handoff=practiceHandoffs[slug];
  const crumbs=[{name:'Home',path:'/'},{name:'Services',path:'/services'},{name:service.title,path:`/services/${slug}`}];
  const related=services.filter((item)=>item.slug!==slug).sort((a,b)=>Number(serviceGroupFor(b.slug)===serviceGroupFor(slug))-Number(serviceGroupFor(a.slug)===serviceGroupFor(slug))).slice(0,3);
  return <>
@@ -47,7 +49,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
   <section className="section shell practice-example" id="practice-handoff">
    <h2>{handoff?.heading ?? 'What this looks like in daily operations'}</h2>
    <p><strong>Illustrative example</strong></p>
-   <p>{handoff?.example ?? service.scenario}</p>
+   <p>{handoff?.example ?? service.scenario}</p><h3 data-service-review="">{review.heading}</h3><p>{review.example}</p>
    {handoff && <><h3>What the practice receives</h3><p>{handoff.record}</p></>}
   </section>
 
@@ -57,7 +59,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
 
   <section className="service-data-safeguards"><div className="shell"><div className="service-section-heading"><div><p className="eyebrow light">Secure handling rules</p><h2>Use only what the assignment needs.</h2></div><p>Access and records are scoped before work begins. The client keeps system ownership and approval authority.</p></div><div className="safeguard-grid"><article><h3>Least access</h3><p>Use separate named accounts with the least access needed for assigned sites, records, and actions. Do not share credentials.</p></article><article><h3>Protected sign-in</h3><p>Use client-approved secure transfer methods and multi-factor authentication wherever the client system supports it.</p></article><article><h3>Traceable work</h3><p>Keep activity, change, and handoff records in approved systems so the client can review work.</p></article><article><h3>Limited data life</h3><p>Collect only required fields and follow the client’s retention and deletion schedule.</p></article></div></div></section>
 
-  <section className="section shell service-faqs practice-faq"><p className="eyebrow">Frequently asked questions</p><h2>Questions about the scope</h2><div>{(handoff ? [...service.faqs, {question:handoff.question, answer:handoff.answer}] : service.faqs).map((faq)=><details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
+  <section className="section shell service-faqs practice-faq"><p className="eyebrow">Frequently asked questions</p><h2>Questions about the scope</h2><div>{(handoff ? [...service.faqs, {question:handoff.question, answer:handoff.answer}] : service.faqs).map((faq)=><details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}<details data-service-review-faq=""><summary>{review.question}</summary><p>{review.answer}</p></details></div></section>
 
   <section className="section shell service-related"><div className="service-section-heading"><div><p className="eyebrow">Related services</p><h2>Build the next useful handoff.</h2></div></div><div className="cards">{related.map((item)=><article className="card" key={item.slug}><h3><Link href={`/services/${item.slug}`}>{item.title}</Link></h3><p>{item.summary}</p><Link className="text-link" href={`/services/${item.slug}`}>Review the scope</Link></article>)}</div></section>
 

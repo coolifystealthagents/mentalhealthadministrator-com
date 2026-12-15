@@ -1,0 +1,62 @@
+{
+  "behavioral-health-insurance-administration": {
+    "heading": "Keep the payer response tied to the visit date",
+    "example": "A payer portal lists active coverage, but the reply omits the planned service and date. Log the payer reference, lookup time, and missing detail. Move the item to the benefits owner's review queue before staff communicate what was verified.",
+    "question": "Does an active plan confirm coverage for a visit?",
+    "answer": "Record what the source verifies and send service-specific questions to the designated benefits reviewer."
+  },
+  "mental-health-appointment-scheduling": {
+    "heading": "Handle a provider's opening after a cancellation",
+    "example": "A provider releases an afternoon slot just after a patient reschedules. Check the provider’s booking rules and use the practice’s approved waitlist order. Record who was offered the slot, when the offer expires, and whether the calendar is confirmed.",
+    "question": "Can the scheduler decide which patient has clinical priority?",
+    "answer": "Use the practice’s scheduling instructions. The clinical team handles requests that require a clinical priority decision."
+  },
+  "mental-health-billing-and-claims-follow-up": {
+    "heading": "Distinguish a payer rejection from a delayed response",
+    "example": "The clearinghouse shows one claim rejected at intake while another was accepted and has no payer response. Keep separate statuses, source dates, and next check dates. The billing owner gets evidence for any correction or resubmission.",
+    "question": "Who decides how to correct a claim?",
+    "answer": "The billing owner confirms the correction. Staff can assemble the claim references, messages, and documents the owner needs."
+  },
+  "mental-health-client-communication": {
+    "heading": "Close the loop on an unanswered practice message",
+    "example": "A caller asks whether the office received a form. Check the approved correspondence log and route the missing-form question to intake. Record the channel and time of the response so the next person can see what the caller was told.",
+    "question": "What if the message shifts to symptoms or treatment?",
+    "answer": "Use the practice’s escalation instructions and send the message to the designated clinical team member."
+  },
+  "mental-health-ehr-and-records-administration": {
+    "heading": "Resolve an unsigned attachment before filing",
+    "example": "An intake attachment matches the patient record but lacks a required signature. Keep it in the designated pending state, reference the original file, and route it to records staff. Record the validated version and filing time once the missing item arrives.",
+    "question": "Can an assistant alter a signed clinical record?",
+    "answer": "The designated practice owner handles any authorized correction under the practice’s records procedure. Administrative support tracks the request."
+  },
+  "mental-health-intake-and-referral-coordination": {
+    "heading": "Trace a referral that arrived with missing details",
+    "example": "A referral lists a sender and a patient identifier but omits a required contact field. Record receipt, request the missing detail through the approved channel, and place the item in the intake team's follow-up queue with a due date.",
+    "question": "Who decides whether a referral fits the practice?",
+    "answer": "The practice makes acceptance decisions. Support can confirm receipt, collect required administrative fields, and show which referrals await review."
+  },
+  "mental-health-practice-reporting-and-workflows": {
+    "heading": "Explain why a queue crossed a reporting cutoff",
+    "example": "An intake item was received Friday and closed Monday. The reporting lead can see both dates, the status at cutoff, and the source record rather than needing to infer whether the item belongs in the prior week.",
+    "question": "Can an operations report use aggregate figures?",
+    "answer": "Yes, when the approved audience only needs queue volumes or aging. Keep underlying records available to authorized reviewers."
+  },
+  "mental-health-provider-credentialing-support": {
+    "heading": "Retain the submission trail through a provider update",
+    "example": "A payer asks for an updated practice-location document after an application is already open. Log the payer’s request, the document version, and the submission reference. Bring any required attestation to the provider or credentialing owner.",
+    "question": "Who signs an enrollment attestation?",
+    "answer": "The authorized signer reviews and submits the attestation according to the payer’s process. Administrative staff can track supporting items and dates."
+  },
+  "mental-health-telehealth-billing": {
+    "heading": "Route conflicting visit and billing records",
+    "example": "A session appears on the appointment schedule and in the visit export, but the delivery-mode fields disagree. Flag the source records in the billing worklist and let the billing owner confirm what to use before any claim update.",
+    "question": "Does the service choose a telehealth modifier?",
+    "answer": "The qualified billing owner applies the coding decision. Support can present the conflicting fields and reference dates."
+  },
+  "mental-health-virtual-receptionist-services": {
+    "heading": "Separate a live transfer from a callback",
+    "example": "A routine practice caller reaches the front desk while the requested department is unavailable. Follow the approved transfer rule, capture only the fields needed for a callback, and include the attempted transfer time and responsible queue in the handoff.",
+    "question": "How are urgent calls handled?",
+    "answer": "Follow the practice’s approved urgent-call protocol and escalation contacts. The practice sets the instructions and keeps clinical decisions with qualified staff."
+  }
+}
