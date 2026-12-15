@@ -22,7 +22,7 @@ footer{background:var(--dark);color:white;padding:7rem 0 2rem}.footer-lead{borde
 @media(max-width:1100px){.article-sidebar{position:static;max-height:none;overflow:visible;padding-right:0}.service-readiness-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.service-ledger article{grid-template-columns:1fr}.service-hero-media img{min-height:240px}.editorial-toc:not([open]) nav{display:none}.editorial-toc nav{max-height:55vh}}
 .mobile-toc{display:none}
-@media(max-width:1100px){.mobile-toc{display:block;position:sticky;top:84px;z-index:45;order:-1;margin:0 0 1.5rem;background:#fff;border:1px solid #d8e2dd;border-radius:12px;box-shadow:0 8px 24px #00000012}.mobile-toc-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:.75rem 1rem;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}.mobile-toc nav{max-height:55vh;overflow:auto;padding:.25rem .5rem .6rem;border-top:1px solid #d8e2dd}.mobile-toc a{display:block;padding:.55rem .5rem;font-size:.86rem;text-decoration:none;color:inherit}.article-sidebar{order:2}.article-grid>.prose{order:1}}
+@media(max-width:1100px){.mobile-toc{display:block;position:sticky;top:84px;z-index:45;order:-1;margin:0 0 1.5rem;background:#fff;border:1px solid #d8e2dd;border-radius:12px;box-shadow:0 8px 24px #00000012}.mobile-toc-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:.75rem 1rem;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;list-style:none}.mobile-toc-toggle::-webkit-details-marker{display:none}.mobile-toc[open] .mobile-toc-chevron{font-size:0}.mobile-toc[open] .mobile-toc-chevron::after{content:"Close";font-size:1rem}.mobile-toc nav{max-height:55vh;overflow:auto;padding:.25rem .5rem .6rem;border-top:1px solid #d8e2dd}.mobile-toc a{display:block;padding:.55rem .5rem;font-size:.86rem;text-decoration:none;color:inherit}.article-sidebar{order:2}.article-grid>.prose{order:1}}
 
 /* 2026-11-05 batch: compact two-column article and continuous prose */
 .article-grid{grid-template-columns:minmax(0,760px) 280px;gap:32px}
@@ -126,3 +126,42 @@ html{scroll-padding-top:110px}body{overflow-x:clip}
 .standard-brand-credit{display:block!important;font:500 10px/1.5 Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;margin-top:3px;color:inherit;white-space:nowrap}
 header .brand>span{min-width:0}header nav{margin-left:auto}
 @media(max-width:700px){.standard-brand-credit{font-size:9px!important}}
+
+/* Owner article review v2: compact split hero, body CTA banners, full-height sticky rail */
+.article-header{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;width:100%;max-width:none;margin:2.5rem 0;text-align:left}
+.article-header-copy h1{font-size:clamp(2.8rem,4.6vw,4.9rem);line-height:1.02}
+.article-header-copy .lede{max-width:40rem}
+.article-header-copy{min-width:0}
+.article-hero{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;object-position:center}
+.article-grid{width:100%;grid-template-columns:minmax(0,1fr) var(--article-sidebar);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.article-sidebar{position:sticky;top:112px;align-self:start;display:grid;gap:1.25rem;align-content:start;height:calc(100dvh - 112px);min-height:calc(100dvh - 112px);max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;padding-right:.35rem}
+.article-sidebar .editorial-toc{background:var(--white);border:1px solid var(--rule);box-shadow:none;padding:1.25rem;border-radius:4px}
+.article-sidebar .editorial-toc summary{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.article-sidebar .editorial-toc nav{max-height:none;overflow:visible;overscroll-behavior:auto;padding-right:0}
+.article-sidebar .editorial-toc ol{padding-left:1.15rem;margin:0}
+.article-sidebar .editorial-toc li{margin:.4rem 0;font-size:.82rem;line-height:1.45}
+.article-sidebar .sidebar-support{background:var(--white);border:1px solid var(--rule);box-shadow:none;padding:1.25rem;border-radius:4px}
+.article-sidebar .sidebar-support h2{font-size:1.3rem;letter-spacing:-.02em}
+.article-sidebar .sidebar-support li{margin:.45rem 0;font-size:.86rem;line-height:1.5}
+.sidebar-cta-button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:.7rem 1rem;margin-top:.35rem;background:var(--moss);color:#fff;border:1px solid var(--moss);border-radius:3px;text-decoration:none;font-weight:800;font-size:.86rem;line-height:1.25}
+.sidebar-cta-button:hover{background:var(--aubergine);border-color:var(--aubergine);color:#fff}
+.owner-sheet-banner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin:2.25rem 0;padding:1.5rem 1.75rem;background:#0b1626;color:#fff;border-radius:4px}
+.owner-sheet-banner .article-banner-copy{min-width:0}
+.owner-sheet-banner .article-banner-eyebrow{margin:0 0 .35rem;color:#ffd166;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.owner-sheet-banner .article-banner-heading{margin:0;color:#fff;font-family:var(--font-serif),Georgia,serif;font-size:clamp(1.35rem,2vw,1.85rem);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.owner-sheet-banner .owner-sheet-banner-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;flex:0 0 auto;min-height:48px;padding:.75rem 1.15rem;background:#ffd166;color:#0b1626;border:1px solid #ffd166;border-radius:3px;text-decoration:none;font-weight:800;font-size:.86rem;line-height:1.25}
+.owner-sheet-banner .owner-sheet-banner-button:hover{background:#fff;border-color:#fff;color:#0b1626}
+.related-cards .card h3{margin:0}
+@media(max-width:1100px){
+  .article-sidebar{position:static;height:auto;min-height:0;max-height:none;overflow:visible;padding-right:0}
+}
+@media(max-width:760px){
+  .article-header{grid-template-columns:minmax(0,1fr);gap:1.75rem;margin:2rem 0}
+  .article-header-copy{order:1}
+  .article-hero{order:2}
+  .owner-sheet-banner{flex-direction:column;align-items:flex-start;padding:1.35rem 1.25rem}
+  .owner-sheet-banner .owner-sheet-banner-button{width:100%}
+}
+@media(max-width:1100px){
+  .mobile-toc{position:static;top:auto}
+}

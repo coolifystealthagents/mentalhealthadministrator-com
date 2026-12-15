@@ -110,6 +110,7 @@ export function contentHeadings(body:string):ContentHeading[]{
     const match=line.match(/^(##|###)\s+(.+)$/);
     if(!match)return [];
     const label=match[2].replace(/[*_`]/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim();
+    if(/^references$/i.test(label)||/^sources checked on/i.test(label))return [];
     const base=headingId(label);
     const seen=counts.get(base)||0;
     counts.set(base,seen+1);

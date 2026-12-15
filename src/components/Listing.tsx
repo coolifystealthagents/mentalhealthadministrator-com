@@ -65,14 +65,14 @@ export function ContentDetail({ item }: { item: ContentItem }) {
       <KeyTakeaways items={item.keyTakeaways} />
       <div className="article-grid">
         <MobileToc items={contentHeadings(item.body)} />
-        <div className="prose"><MarkdownBody source={item.body} /></div>
+        <div className="prose"><MarkdownBody source={item.body} withBanners={item.kind === 'blog' || item.kind === 'research'} /></div>
         <aside className="article-sidebar" aria-label="Article navigation and practice resources">
           <EditorialToc items={contentHeadings(item.body)} />
-          <div className="sidebar-support"><p className="eyebrow">Practice desk support</p><h2>Turn guidance into a bounded workflow</h2><p>Review nonclinical administration scopes, decision boundaries, and the inputs needed for a responsible handoff.</p><ul><li><Link href="/services">Explore administrative services</Link></li><li><Link href="/resources">Browse the resource library</Link></li><li><Link href="/contact-us">Book a Free Consultation</Link></li></ul></div>
+          <div className="sidebar-support"><p className="eyebrow">Practice desk support</p><h2>Turn guidance into a bounded workflow</h2><p>Review nonclinical administration scopes, decision boundaries, and the inputs needed for a responsible handoff.</p><ul><li><Link href="/services">Explore administrative services</Link></li><li><Link href="/resources">Browse the resource library</Link></li><li><Link href="/contact-us" className="sidebar-cta-button" id="sidebar-consultation-cta">Book a Free Consultation</Link></li></ul></div>
         </aside>
       </div>
       <div className="tags" aria-label="Article tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-      <section className="related"><h2>Related {section.label}</h2><RelatedCards items={related.map((entry) => ({ title: entry.title, href: `${section.path}/${entry.slug}`, description: entry.description }))} /></section>
+      {related.length > 0 && <section className="related"><h2>Related {section.label}</h2><RelatedCards items={related.map((entry) => ({ title: entry.title, href: `${section.path}/${entry.slug}`, description: entry.description }))} /></section>}
     </article>
     <ClosingCTA page={`${item.kind}-${item.slug}`} />
   </>;
