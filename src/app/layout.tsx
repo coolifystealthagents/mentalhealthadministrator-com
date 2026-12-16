@@ -17,4 +17,6 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
           data-website-id="dc_qjyesj9i6nig8b"
           data-domain="mentalhealthadministrator.com"
           strategy="afterInteractive"
-        /><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organizationSchema)}}/><Header/><main id="main-content" tabIndex={-1}>{children}</main><Footer/></body></html>}
+        /><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organizationSchema)}}/><Header/><main id="main-content" tabIndex={-1}>{children}</main><Footer/><PostCoverAssets /></body></html>}
+
+import PostCoverAssets from "./PostCoverAssets";
