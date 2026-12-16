@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/billing-behavioral-health-services.before.md",
+  "before_sha256": "81b7ca05b780ccd7a18106874cc3a904323fc04fe9f599d9e06f0432ca0e5199",
+  "audit_path": "publishing/humanizer/billing-behavioral-health-services.audit.md",
+  "final_sha256": "f2560ef3d855dd37f3b449b879790decff4321ed82fbe0289cf267734df4dada",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Overview of behavioral health billing processes",
+    "Understanding CMS behavioral health billing guidelines",
+    "Common billing challenges and how to address them",
+    "Best practices for accurate and compliant billing",
+    "Resources for billing support and training",
+    "Common questions about CMS behavioral health billing",
+    "What does CMS cover for behavioral health?",
+    "Who can bill Medicare for behavioral health services?",
+    "How does Medicare pay marriage and family therapists and mental health counselors?",
+    "What should a practice do when a behavioral health claim is denied?",
+    "Can an administrative assistant pick the billing code?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
