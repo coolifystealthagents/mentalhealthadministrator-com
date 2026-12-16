@@ -58,5 +58,11 @@
     "example": "A routine practice caller reaches the front desk while the requested department is unavailable. Follow the approved transfer rule, capture only the fields needed for a callback, and include the attempted transfer time and responsible queue in the handoff.",
     "question": "How are urgent calls handled?",
     "answer": "Follow the practice’s approved urgent-call protocol and escalation contacts. The practice sets the instructions and keeps clinical decisions with qualified staff."
+  },
+  "psychiatric-medication-refill-coordination": {
+    "heading": "Distinguish receipt from approval",
+    "example": "A request appears in the clinic queue and the backup reviewer acknowledges it. Log that acknowledgment as a handoff, then keep the request pending until the appropriate system shows the authorized outcome. This prevents the next coordinator from telling the pharmacy that a prescription has been issued when the record shows only that a reviewer received the request.",
+    "question": "What can the coordinator tell a pharmacy about an open request?",
+    "answer": "Use the practice’s approved language and channel authorization. When the record shows that a request is still under review, report only that approved status or route the inquiry to the responsible practice owner."
   }
 }

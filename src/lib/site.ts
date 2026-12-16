@@ -156,9 +156,45 @@ const serviceCore:ServiceCore[]=[
     diagram: ['Completed encounter', 'Source check', 'Exception routing', 'Billing owner review'],
     boundaries: ['Your billing or coding owner determines place of service, modifiers, and coding.', 'Authorized clinical staff confirm encounter facts and approve any record amendment.', 'Your practice handles payer interpretation, appeal decisions, and communications about reimbursement.'],
   },
+  {
+    slug:'psychiatric-medication-refill-coordination',
+    title:'Psychiatric Refill Request Coordination',
+    summary:'Log refill requests, route them to the prescribing team, and track pharmacy follow-up under your practice’s instructions.',
+    audience:'Psychiatric practices with patient and pharmacy messages coming through multiple approved channels and a prescribing team that owns every refill decision.',
+    problem:'A patient and a pharmacy can contact the practice about the same refill before either sees a reply. Each message may then look like a separate task, and the next owner may have no record of who is waiting. A dedicated queue keeps the source messages, assigned reviewer, and most recent confirmed status together until the practice records the next step.',
+    tasks:[
+      'Capture requests received through the practice’s approved channels, using only the fields permitted for that channel. Attach or link the original message in the designated system.',
+      'Check administrative details such as the request source, callback information, named pharmacy, and assigned prescribing team. Hold conflicting details for the authorized reviewer rather than overwriting the record.',
+      'Link apparent duplicate contacts for the same request. Preserve each source and its timestamp so staff can tell when the patient and pharmacy last contacted the practice.',
+      'Route the case to the assigned prescribing team. Track receipt, items awaiting review, and practice-approved follow-up dates.',
+      'Give the backup reviewer the last contact and next follow-up for open requests when coverage changes.',
+      'Record approved administrative status updates and pharmacy acknowledgments where the practice authorizes them. Document the outcome and next owner from the approved system.',
+    ],
+    deliverables:[
+      'Refill request queue with source, receiving owner, status, and next administrative action',
+      'Exception list for missing details, duplicate contacts, and pharmacy discrepancies',
+      'Dated log of prescriber handoffs and approved patient or pharmacy status contacts',
+      'Open-item handoff showing the last confirmed action and accountable owner',
+    ],
+    process:[
+      {title:'Record the original request',detail:'Use the approved channel and identity steps before accessing the record. Log when it arrived and who submitted it. Follow the practice’s designated routing instructions for any message that raises a clinical or safety concern.'},
+      {title:'Prepare the administrative handoff',detail:'Check the required routing fields and link repeated messages to the case. Flag a missing or conflicting pharmacy or owner for review. Keep the source message intact so clinical staff can see what was reported.'},
+      {title:'Track review and follow-up',detail:'Send the case to the authorized prescribing team and record the handoff. If the pharmacy asks for status, use the practice’s approved response or handoff route. Leave the case pending when no official decision is recorded.'},
+      {title:'Close from the approved record',detail:'Use the clinic’s completion rule and record the supporting status, such as an accepted handoff or a confirmed administrative response. Give the backup owner a list of anything still open at shift change.'},
+    ],
+    scenario:'A patient submits a portal request and the pharmacy follows up by phone. The coordinator links both contacts to one queue item, records the time and requester of each, and sends it to the prescribing team. The pharmacy sees only the status the practice has authorized for that channel. The authorized team records the decision in its clinical system.',
+    diagram:['Refill request','Administrative queue','Prescriber review','Status logged'],
+    boundaries:[
+      'Prescribers decide whether a refill is appropriate and own the prescription, dose, quantity, and timing.',
+      'The support role handles administrative routing and status tracking. Authorized practice staff send, change, or transfer prescriptions and reconcile medication records.',
+      'Safety concerns, medication questions, and any request that calls for clinical judgment follow the practice’s designated clinical or urgent pathway.',
+      'Use only approved records, channels, and permissions. The practice decides what can be disclosed to a patient or pharmacy.',
+    ],
+  },
 ];
 
 const serviceImages:Record<string,string>={
+ 'psychiatric-medication-refill-coordination':'/images/services/psychiatric-medication-refill-coordination.webp',
  'mental-health-telehealth-billing':'/images/services/mental-health-telehealth-billing.webp',
  'mental-health-virtual-receptionist-services':'/images/services/mental-health-virtual-receptionist-services.webp',
  'mental-health-intake-and-referral-coordination':'/images/services/mental-health-intake-and-referral-coordination.webp',
@@ -173,6 +209,24 @@ const serviceImages:Record<string,string>={
 
 type ServiceDepth=Pick<Service,'imageAlt'|'inputs'|'qualityControls'|'faqs'>;
 const serviceDepth:Record<string,ServiceDepth>={
+ 'psychiatric-medication-refill-coordination':{
+  imageAlt:'Clinic administrator comparing a printed record with an on-screen worklist',
+  inputs:[
+   'Approved patient and pharmacy intake channels, identity checks, and permitted fields',
+   'Named prescribing team, backup reviewer, and administrative and urgent routing instructions',
+   'Queue statuses, approved message templates, and the evidence required to close an administrative item',
+  ],
+  qualityControls:[
+   'Check requests against the original source and preserve timestamps when linking repeat contacts.',
+   'Keep each open item assigned to a named owner. Confirm which handoffs were accepted before the next shift takes over.',
+   'Verify any outward status message against the recorded practice decision and channel-specific permissions.',
+  ],
+  faqs:[
+   {question:'Can the coordinator approve or submit a refill?',answer:'The coordinator logs the request and routes it for review. The authorized prescribing team makes the decision and issues any prescription through the practice’s process.'},
+   {question:'What happens if the patient and pharmacy both call?',answer:'Link both contacts to the same item under the practice’s duplicate rules. The prescribing team receives one case with the source and timestamp of each message.'},
+   {question:'What if a patient wants to change pharmacies?',answer:'Record the requested administrative details using the approved intake process and route the change to the authorized team. The coordinator tracks its status and uses only the approved follow-up message.'},
+  ],
+ },
  'mental-health-telehealth-billing':{
   imageAlt: 'Clinic administrator comparing encounter and billing worklists at a desk',
   inputs: ['Completed encounter queue and authorized charge records', 'Practice-approved payer and modality checklist with effective dates', 'Named billing and clinical owners and access limited to the assigned queue'],
@@ -242,7 +296,7 @@ export const services:Service[]=serviceCore.map((service)=>({
 }));
 
 export const serviceGroups={
-  access:['mental-health-intake-and-referral-coordination','mental-health-appointment-scheduling','mental-health-client-communication','mental-health-virtual-receptionist-services'],
+  access:['mental-health-intake-and-referral-coordination','mental-health-appointment-scheduling','mental-health-client-communication','mental-health-virtual-receptionist-services','psychiatric-medication-refill-coordination'],
   revenue:['behavioral-health-insurance-administration','mental-health-billing-and-claims-follow-up','mental-health-telehealth-billing'],
   operations:['mental-health-ehr-and-records-administration','mental-health-provider-credentialing-support','mental-health-practice-reporting-and-workflows']
 } as const;

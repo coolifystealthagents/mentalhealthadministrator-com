@@ -1,4 +1,11 @@
 export const practiceHandoffs: Record<string, { heading: string; example: string; record: string; question: string; answer: string }> = {
+  'psychiatric-medication-refill-coordination':{
+    heading:'Keep a pharmacy callback tied to the original request',
+    example:'A pharmacy calls to check for an update and gives a branch that differs from the patient’s portal message. The coordinator links both contacts to the existing request, records the conflicting information, and asks the prescribing team to review it. The clinic’s owner decides what to do with the prescription. The coordinator keeps the request open and logs any approved status message.',
+    record:'The practice receives both source references, the confirmed contact details where available, the current state, the next reviewer, and the next administrative follow-up date.',
+    question:'How do you keep a refill request visible when no decision has arrived?',
+    answer:'Keep it in the pending queue with the latest source event and named reviewer. Follow the clinic’s documented reminder or backup steps and leave the final disposition to the authorized team.',
+  },
   'mental-health-intake-and-referral-coordination': {
     heading: 'Leave a referral ready for clinician review',
     example: 'A referral arrives without the contact authorization listed in the practice checklist. The assistant records the referral in the approved system, requests the missing paperwork using the clinic’s template, and routes the referral to the clinician with its current status. If a message uses language covered by the practice’s urgent protocol, the assistant follows that routing immediately.',
