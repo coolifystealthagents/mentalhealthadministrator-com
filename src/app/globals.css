@@ -165,3 +165,12 @@ header .brand>span{min-width:0}header nav{margin-left:auto}
 @media(max-width:1100px){
   .mobile-toc{position:static;top:auto}
 }
+
+/* Leave the description available to screen readers. */
+html:root:has(link[rel="canonical"]:is([href$="mentalhealthadministrator.com/"],[href$="mentalhealthadministrator.com"])) body main figure.practice-photo > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="mentalhealthadministrator.com/services"]) body main figure.services-index-photo > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+
+@media(min-width:960px){
+html:root:has(link[rel="canonical"]:is([href$="mentalhealthadministrator.com/blog"],[href$="mentalhealthadministrator.com/blog"],[href$="mentalhealthadministrator.com/blog/"])) body main DIV.cards:has(> :first-child:nth-last-child(1)){grid-template-columns:minmax(0,1fr)!important;max-width:46rem!important;margin-inline:auto!important;}
+}
+
