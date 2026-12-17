@@ -1,0 +1,25 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/billing-for-mental-health-services.before.md",
+  "before_sha256": "d9a7e596ff225fc536816f7804ae39ff8612b9345b99e8a041a691a551ba6d9c",
+  "audit_path": "publishing/humanizer/billing-for-mental-health-services.audit.md",
+  "final_sha256": "720cbf564358f1a14c68782415dea3af4158636c63c0c4828da9af9fe8e9f0dc",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Introduction to billing in mental health services",
+    "Cost considerations for mental health billing services",
+    "Example: Cost breakdown of mental health billing services",
+    "Regional insights: example of billing services in California",
+    "Strategies to optimize billing efficiency and reimbursement",
+    "Common pitfalls and how to avoid them",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
