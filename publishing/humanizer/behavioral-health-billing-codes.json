@@ -1,0 +1,28 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/behavioral-health-billing-codes.before.md",
+  "before_sha256": "f914a31f6242faca30ccba75421d2cb8b83939a8c5bfa963b352a0b4c73e4b33",
+  "audit_path": "publishing/humanizer/behavioral-health-billing-codes.audit.md",
+  "final_sha256": "0c7c7bae7a4a96ae9ede129af9dec5ef8c933438efeda05e0ce95a956ddad423",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Introduction to Behavioral Health Billing Codes",
+    "Common CPT Codes Used in Behavioral Health",
+    "Billing Guidelines for Licensed Clinical Social Workers",
+    "Understanding CPT Code 99214 in Behavioral Health",
+    "Best Practices for Accurate Billing",
+    "Resources for Staying Updated on Billing Codes",
+    "Common questions about behavioral health billing codes",
+    "What CPT codes can a licensed clinical social worker bill?",
+    "What is CPT code 99214 used for in behavioral health?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
